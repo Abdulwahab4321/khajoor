@@ -1,0 +1,87 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  background-color: #040F09;
+  color: #FDF8F0;
+  font-family: 'Inter', system-ui, sans-serif;
+  overflow-x: hidden;
+  width: 100%;
+}
+
+/* Grain texture overlay */
+.grain-overlay::before {
+  content: '';
+  position: fixed;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.08'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.04;
+  animation: grain 0.4s steps(1) infinite;
+}
+
+/* Gold shimmer text */
+.gold-shimmer {
+  background: linear-gradient(90deg, #C8943A 0%, #F5DFA0 25%, #C8943A 50%, #F5DFA0 75%, #C8943A 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 3s linear infinite;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #040F09;
+}
+::-webkit-scrollbar-thumb {
+  background: #C8943A;
+  border-radius: 3px;
+}
+
+/* Section divider line */
+.divider-gold {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #C8943A, transparent);
+}
+
+/* Playfair font */
+.font-display {
+  font-family: 'Playfair Display', Georgia, serif;
+}
+
+/* Glass card */
+.glass-card {
+  background: rgba(10, 32, 21, 0.6);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(200, 148, 58, 0.2);
+}
+
+/* Floating particles */
+@keyframes floatParticle {
+  0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+  10% { opacity: 1; }
+  70% { opacity: 0.5; }
+  100% { transform: translateY(-55vh) rotate(180deg); opacity: 0; }
+}
